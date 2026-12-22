@@ -1,0 +1,20 @@
+# Démonstration isolée. Ne pas lancer ce fichier.
+# Aucun jeton, aucun volume E2S, aucun port déjà utilisé par MaintiDoc ou E2S.
+# Le disque doit avoir au moins 8 Gio libres avant toute construction d'image.
+
+name: maintidoc-demo-non-demarree
+
+services:
+  api:
+    profiles: ["ne-pas-demarrer"]
+    image: maintidoc-api-demo:non-construite
+    environment:
+      BOT_TOKEN: ""
+    ports:
+      - "127.0.0.1:8010:8000"
+    networks:
+      - demo
+
+networks:
+  demo:
+    name: maintidoc-demo-isolee
